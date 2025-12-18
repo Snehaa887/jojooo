@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Bhondu Bille</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    #lights {
+      position: fixed;
+      inset: 0;
+      background: #ffd6e8;
+      opacity: 0;
+      transition: opacity 1s ease;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    #actionButton {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 16px 32px;
+      font-size: 20px;
+      border: none;
+      border-radius: 14px;
+      background: #ff4fa3;
+      color: white;
+      cursor: pointer;
+      z-index: 9999;
+    }
+
+    .bulb {
+      width: 18px;
+      height: 30px;
+      background: yellow;
+      border-radius: 50%;
+      position: fixed;
+      top: -40px;
+      animation: drop 1s forwards;
+    }
+
+    @keyframes drop { to { top: 20px; } }
+
+    #birthdayText {
+      position: fixed;
+      top: -100px;
+      width: 100%;
+      text-align: center;
+      font-size: 48px;
+      color: #ff2f92;
+      font-weight: bold;
+      display: none;
+      animation: slideDown 1s forwards;
+    }
+
+    @keyframes slideDown { to { top: 80px; } }
+
+    .balloon {
+      width: 40px;
+      height: 55px;
+      border-radius: 50% 50% 45% 45%;
+      position: fixed;
+      bottom: -80px;
+      animation: floatUp linear infinite;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 40px;
+      background: #555;
+      left: 50%;
+      top: 55px;
+      transform: translateX(-50%);
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120vh); }
+    }
+
+    #cake {
+      position: fixed;
+      bottom: -300px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 220px;
+      height: 180px;
+      background: linear-gradient(#ffb3c6, #ff7aa2);
+      border-radius: 20px 20px 15px 15px;
+      display: none;
+      transition: bottom 1s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    #cake::before {
+      content: "";
+      position: absolute;
+      top: -25px;
+      left: 0;
+      width: 100%;
+      height: 30px;
+      background: #fff0f5;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .candle {
+      position: absolute;
+      top: -45px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 40px;
+      background: white;
+      border-radius: 4px;
+    }
+
+    .flame {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 18px;
+      background: orange;
+      border-radius: 50% 50% 50% 50%;
+      animation: flicker 0.4s infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1); opacity: 0.9; }
+      to { transform: translateX(-50%) scale(1.2); opacity: 1; }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-10vh) rotate(0deg); }
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    #messageBox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9998;
+    }
+
+    #messageBox div {
+      background: #ffe6f2;
+      padding: 30px;
+      border-radius: 16px;
+      font-size: 22px;
+      max-width: 90%;
+      min-height: 120px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="lights"></div>
+
+  <button id="actionButton">Turn on lights</button>
+
+  <div id="birthdayText">🎉 Happy Birthday Bhonduu bille 🎉</div>
+
+  <div id="cake">
+    <div class="candle">
+      <div class="flame"></div>
+    </div>
+  </div>
+
+  <div id="messageBox"><div id="typedMessage"></div></div>
+
+  <audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+  <script>
+    let step = 0;
+    const button = document.getElementById("actionButton");
+    const lights = document.getElementById("lights");
+    const music = document.getElementById("music");
+    const birthdayText = document.getElementById("birthdayText");
+    const cake = document.getElementById("cake");
+    const messageBox = document.getElementById("messageBox");
+    const typedMessage = document.getElementById("typedMessage");
+
+    const message = "Dear Bhondu Bille,\n\nToday is special because YOU exist. You bring warmth, laughter, and light into the lives of people around you. I hope this little surprise makes you smile, because you truly deserve all the happiness in the world. Happy Birthday! 💖";
+
+    button.onclick = () => {
+      step++;
+
+      if (step === 1) {
+        lights.style.opacity = 1;
+        for (let i = 0; i < 10; i++) {
+          const bulb = document.createElement("div");
+          bulb.className = "bulb";
+          bulb.style.left = `${i * 10 + 5}%`;
+          document.body.appendChild(bulb);
+        }
+        button.textContent = "Play music";
+      }
+
+      else if (step === 2) {
+        music.play();
+        button.textContent = "Let's decorate";
+      }
+
+      else if (step === 3) {
+        birthdayText.style.display = "block";
+        button.textContent = "Fly with balloons";
+      }
+
+      else if (step === 4) {
+        for (let i = 0; i < 20; i++) {
+          const balloon = document.createElement("div");
+          balloon.className = "balloon";
+          balloon.style.left = Math.random() * 100 + "vw";
+          balloon.style.background = `hsl(${Math.random() * 360}, 80%, 60%)`;
+          balloon.style.animationDuration = 3 + Math.random() * 3 + "s";
+          document.body.appendChild(balloon);
+        }
+        button.textContent = "Most delicious cake ever";
+      }
+
+      else if (step === 5) {
+        cake.style.display = "block";
+        cake.style.bottom = "40px";
+        button.textContent = "Happy Birthday";
+      }
+
+      else if (step === 6) {
+        for (let i = 0; i < 60; i++) {
+          const conf = document.createElement("div");
+          conf.className = "confetti";
+          conf.style.left = Math.random() * 100 + "vw";
+          conf.style.background = `hsl(${Math.random() * 360}, 80%, 60%)`;
+          conf.style.animationDuration = 2 + Math.random() * 2 + "s";
+          document.body.appendChild(conf);
+        }
+        button.textContent = "A message for you";
+      }
+
+      else if (step === 7) {
+        messageBox.style.display = "flex";
+        button.style.display = "none";
+        let i = 0;
+        const interval = setInterval(() => {
+          typedMessage.textContent += message.charAt(i);
+          i++;
+          if (i >= message.length) clearInterval(interval);
+        }, 40);
+      }
+    };
+  </script>
+
+</body>
+</html>
